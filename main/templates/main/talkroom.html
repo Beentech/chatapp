@@ -1,0 +1,47 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block extra_style %}{# 上書きするブロック名（extra_style）を指定して、index.html 専用の CSS を追加 #}
+<link rel="stylesheet" href="{% static 'main/css/talkroom.css' %}">
+{% endblock %}
+{%block header_title%}{{friend.username}}{%endblock%}
+{% block talk-room %}
+<a href="{% url 'friends' %}" class="back-button">戻る</a>
+<a href="{% url 'talkroom' friend.id %}" class="reload-button">更新</a>
+{%endblock%}
+{% block content %}
+<div class="talk-room">
+    <ul class="chatboard">
+        {% for talk in talks %}
+        <li class="parent">
+            {% if talk.sender.username == friend.username %}
+            <p class="chatboard__username_friend">{{ talk.sender.username }}＜</p>
+            <p class="chatboard__message_friend">{{ talk.message }}</p>
+            <p class="chatboard__time_friend">
+                {{ talk.time|date:"m/d" }}<br>
+                {{ talk.time|date:"H:i" }}
+            </p>
+            {% else %}
+            <p class="chatboard__username_me">＞{{ talk.sender.username }}</p>
+            <p class="chatboard__message_me">{{ talk.message }}</p>
+            <p class="chatboard__time_me">
+                {{ talk.time|date:"m/d" }}<br>
+                {{ talk.time|date:"H:i" }}
+            </p>
+            {% endif %}
+            <!-- <p class="chatboard__message">{{ talk.message }}</p> -->
+            <!-- <p class="chatboard__time">
+                {{ talk.time|date:"m/d" }}<br>
+                {{ talk.time|date:"H:i" }}
+            </p> -->
+        </li>
+        {% endfor %}
+    </ul>
+
+    <form action="{% url 'talkroom' friend.id %}" method="POST" class="message-form">
+        {% csrf_token %}
+        {{ form.message }}
+        <button type="submit" class="message-form__submit">送信</button>
+    </form>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}

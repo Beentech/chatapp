@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% load static %}{# 静的ファイルを使うため、static タグを読み込む（後で説明） #}
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Icons">
+        <title>チャットアプリ</title>
+        <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
+        {% block extra_style %}{% endblock %}{# 追加 CSS 用ブロック #}
+    </head>
+    <body>
+        {% block header %}
+        <header class="header">
+            <div class="header__title">
+                {%block header_title%}{%endblock%}
+            </div>
+            <!-- <button id="menu_btn"></button>
+            <div id="menu">
+                <div class="footer__item">
+                    <a href="{% url 'friends' %}" class="footer__link">
+                        <div class="footer__icon"><i class="fas fa-user-friends"></i></div>
+                        <div class="footer__lavel">友達</div>
+                    </a>
+                </div>
+                <div class="footer__item">
+                    <a href="{% url 'settings' %}" class="footer__link">
+                        <div class="footer__icon"><i class="fas fa-cog"></i></div>
+                        <div class="footer__lavel">設定</div>
+                    </a>
+                </div>
+                <button id="menu_close">閉じる</button>
+            </div> -->
+            {% block talk-room %}{% endblock %}
+        </header>
+        {% endblock %}{# ヘッダー用ブロック #}
+        {% block content %}{% endblock %}{# 各ページのメイン要素用ブロック #}
+        {% block footer %}
+        <footer class="footer">
+            <div class="footer__item">
+                <a href="{% url 'friends' %}" class="footer__link">
+                    <div class="footer__icon"><i class="fas fa-user-friends"></i></div>
+                    <div class="footer__lavel">友達</div>
+                </a>
+            </div>
+            <div class="footer__item">
+                <a href="{% url 'settings' %}" class="footer__link">
+                    <div class="footer__icon"><i class="fas fa-cog"></i></div>
+                    <div class="footer__lavel">設定</div>
+                </a>
+            </div>
+        </footer>
+        {% endblock %}{# フッター用ブロック #}
+        {% block extra_js %}{% endblock %}{# 追加 JavaScript 用ブロック #}
+        <script>
+            const menuButton = document.getElementById("menu_btn");
+            const menu = document.getElementById("menu");
+            const menu_close = document.getElementById("menu_close");
+            menuButton.addEventListener("click",function(){
+                menu.classList.add("menu_active");
+            });
+            menu_close.addEventListener("click",function(){
+                console.log(1)
+                menu.classList.remove("menu_active");
+            });
+        </script>
+    </body>
+</html>
